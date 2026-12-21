@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattice for Mac</title>
+<meta name="description" content="Arrange windows, record your screen, and find recent copies from your Mac menu bar.">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#151e3b;background:#f8f9fd;font:17px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main,nav,footer{max-width:1136px;margin:auto;padding:0 5%}nav,footer{display:flex;align-items:center;justify-content:space-between;padding-block:24px}nav b{display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:-.7px}a{color:#314fc4;text-underline-offset:4px}nav a,footer a{text-decoration:none;font-size:15px}header{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:60px 0 86px}h1{font-size:clamp(54px,5.6vw,80px);line-height:1.01;letter-spacing:-.065em;margin:12px 0 24px}p,li{color:#4b5671}header p{max-width:420px;font-size:19px}small{display:block;color:#566280;font-size:14px;margin-top:15px}.download{display:inline-flex;align-items:center;gap:12px;background:#3456dc;color:white;border-radius:15px;box-shadow:0 5px 14px #2941aa26;padding:14px 24px;text-decoration:none;font-weight:600;margin-top:12px}.download:hover{background:#233db5}.pending{display:inline-block;border-radius:12px;padding:12px 18px;background:#e7ebff;color:#344bab;font-weight:600}figure{margin:0;min-width:0;border-radius:32px;background:radial-gradient(ellipse at 0% 0%,#badfff,transparent 65%),linear-gradient(146deg,#6688ff,#4d54d8 65%,#9990ff);padding:9% 8% 0;overflow:hidden}figure img{width:100%;display:block;aspect-ratio:540/605;object-fit:cover;object-position:top;border-radius:15px 15px 0 0;box-shadow:0 12px 42px #1922616b}section{padding:42px 0;border-top:1px solid #dee3f0}h2{font-size:34px;letter-spacing:-1.4px;margin:0 0 16px}h3{letter-spacing:-.6px;font-size:21px;margin-bottom:6px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}.grid p{margin:0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}button{border:none;background:transparent;color:#3f4b68;padding:8px 12px;cursor:pointer;font:inherit;font-size:14px;border-radius:20px}button[aria-pressed=true]{background:#e1e7ff;color:#2445c7}li{margin:10px 0}summary{font-weight:600;cursor:pointer}details{padding-block:10px}footer{font-size:14px;color:#536180}body{background:linear-gradient(#eef2ff,#fbfcff 48%)}@media(max-width:760px){header,.grid{grid-template-columns:1fr;gap:22px}header{padding:30px 0 46px}figure{max-width:430px}h1{font-size:54px}.grid h3{margin-top:0}footer{flex-wrap:wrap;gap:10px}}
+</style>
+<nav><b><img src="icon.png" width="40" height="40" alt=""> Lattice</b><a href="#install">Installation guide ↓</a></nav>
+<main>
+<header><div>
+<h1>A little more<br>room to work.</h1>
+<p>Arrange windows, record a walkthrough, or bring back something you copied. Lattice puts those tools in your Mac’s menu bar.</p>
+<!-- DOWNLOAD --><span class="pending">First release in preparation</span><!-- END -->
+<small>Apple silicon · macOS 14 Sonoma or later</small>
+<div class="tabs" aria-label="Preview settings">
+<button aria-pressed="true" data-image="shortcuts">Shortcuts</button>
+<button aria-pressed="false" data-image="capture">Capture</button>
+<button aria-pressed="false" data-image="clipboard">Clipboard</button>
+</div>
+</div>
+<figure><img id="preview" src="shortcuts.png" alt="Lattice window shortcut settings"></figure></header>
+<section class="grid">
+<div><h3>Arrange your desktop</h3><p>Snap windows into halves or thirds. Group related apps in the Stage strip and switch them together.</p></div>
+<div><h3>Show what happened</h3><p>Capture a selection or record a short demo as a GIF, a video, or both. Highlight clicks as you go.</p></div>
+<div><h3>Keep a task running</h3><p>Set a timer to keep your Mac awake through a download. On battery, Lattice stops at 20%.</p></div>
+</section>
+<section id="install"><h2>Getting started</h2>
+<ol><li>Open the downloaded disk image and drag <b>Lattice</b> to <b>Applications</b>.</li>
+<li>Open Lattice from Applications. Look for its icon in the menu bar.</li>
+<li>Allow <b>Accessibility</b> when prompted so Lattice can move windows. Open Settings from the Lattice menu to customize shortcuts.</li></ol>
+<details><summary>Which other permissions will I need?</summary><p>Screen recording permission enables captures and window previews. Microphone access is only needed for voice recording. Closed-lid sessions require approval for a background helper in System Settings → General → Login Items &amp; Extensions.</p></details>
+<details><summary>What happens to my clipboard?</summary><p>Recent copies stay in memory. Pinned items are saved locally on your Mac. Pause clipboard history or clear it from the menu.</p></details>
+<details><summary>How do updates work?</summary><p>Lattice periodically checks this site for new versions. You choose when to install. You can also use Check for Updates in the menu bar or turn automatic checks off there.</p></details>
+</section></main>
+<footer>Lattice for macOS<a href="https://github.com/tylerdood/Lattice-downloads/releases">Release history ↗</a></footer>
+<script>
+const tabs=document.querySelectorAll('[data-image]'), preview=document.querySelector('#preview');
+for(const tab of tabs) tab.onclick=()=>{
+ for(const other of tabs) other.setAttribute('aria-pressed',other===tab);
+ preview.src=tab.dataset.image+'.png';preview.alt='Lattice '+tab.textContent+' settings';
+};
+</script>
+</html>
