@@ -1,1 +1,2 @@
-<?xml version="1.0"?><rss version="2.0"><channel><title>Lattice for Mac</title></channel></rss>
+<?xml version='1.0' encoding='UTF-8'?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"><channel><title>Lattice for Mac</title><item><title>Lattice 1.0.0</title><sparkle:version>2</sparkle:version><sparkle:shortVersionString>1.0.0</sparkle:shortVersionString><sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion><enclosure url="https://github.com/tylerdood/Lattice-downloads/releases/download/v1.0.0/Lattice-1.0.0.dmg" type="application/octet-stream" length="2530816" sparkle:edSignature="/D2Cii/5W+Ym8JA7DSsaL0H4yutBeC9jTvsEKwx0dJ8N1ae/5KYGvYCy5g6CnPovu0oSlINvgmFswJCZUXDUDg==" /></item></channel></rss>
